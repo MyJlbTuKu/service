@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% from 'fields.html' import back with context %}
+{% block title %}Отчёты{% endblock %}
+{% block content %}
+{{ back() }}<h1>Отчёты по ремонту</h1>
+<div class="columns">
+<article class="panel metric"><h2>Готовы к выдаче</h2><strong>{{ completed }}</strong></article>
+<article class="panel metric"><h2>Среднее время выполнения</h2><strong>{{ (average|string|replace('.', ',') ~ ' ч') if average is not none else 'Нет данных' }}</strong><p class="muted">От регистрации до готовности, включая ожидание запчастей.</p></article>
+</div>
+<section class="panel"><h2>Заявки по типам неисправностей</h2><div class="table-wrap"><table>
+<thead><tr><th>Неисправность</th><th>Количество заявок</th></tr></thead><tbody>
+{% for fault in faults %}<tr><td>{{ fault.fault_type }}</td><td>{{ fault.request_count }}</td></tr>{% else %}<tr><td colspan="2">Нет данных.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

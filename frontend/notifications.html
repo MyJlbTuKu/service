@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% from 'fields.html' import token, back with context %}
+{% block title %}Уведомления{% endblock %}
+{% block content %}
+{{ back() }}<h1>Уведомления</h1>
+<section class="panel">
+{% for n in rows %}
+<article class="entry notice-row">
+<div><strong>{{ n.message }}</strong><small>{{ n.created_at.strftime('%d.%m.%Y %H:%M') }} · <a href="{{ url_for('detail', request_id=n.request_id) }}">№ {{ n.request_number }}</a></small></div>
+{% if not n.is_read %}<form method="post" action="{{ url_for('read_notification', notification_id=n.id) }}">{{ token() }}<button class="secondary">Отметить прочитанным</button></form>{% else %}<span class="muted">Прочитано</span>{% endif %}
+</article>
+{% else %}<p class="muted">Уведомлений пока нет.</p>{% endfor %}
+</section>
+{% endblock %}

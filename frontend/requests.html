@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Заявки{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Заявки на ремонт</h1><p class="muted">Открывайте карточки и отслеживайте ход работ.</p></div>
+{% if g.user.role in ['client','operator'] %}<a class="button" href="{{ url_for('new_request') }}">+ Новая заявка</a>{% endif %}</div>
+<form method="get" class="panel filters">
+  <label>Поиск<input name="q" value="{{ q }}" placeholder="Номер, техника, модель или клиент" maxlength="100"></label>
+  <label>Статус<select name="status"><option value="">Все статусы</option>{% for s in statuses %}<option value="{{ s.code }}" {% if s.code == status %}selected{% endif %}>{{ s.name }}</option>{% endfor %}</select></label>
+  {% if g.user.role == 'manager' %}<label class="check"><input type="checkbox" name="overdue" value="1" {% if overdue %}checked{% endif %}> Только просроченные</label>{% endif %}
+  <button type="submit">Найти</button>
+  {% if q or status or overdue %}<a class="button secondary" href="{{ url_for('requests_list') }}">Сбросить</a>{% endif %}
+</form>
+<section class="panel listing"><div class="table-wrap">
+<table><thead><tr><th>Заявка</th><th>Техника</th><th>Клиент</th><th>Статус</th><th>Срок</th></tr></thead><tbody>
+{% for row in rows %}
+<tr><td><a class="record" href="{{ url_for('detail', request_id=row.id) }}">№ {{ row.request_number }}</a><small>{{ row.created_at.strftime('%d.%m.%Y') }}</small></td>
+<td>{{ row.equipment }}<small>{{ row.model }}</small></td><td>{{ row.client }}</td>
+<td><span class="badge {{ row.state }}">{{ row.status }}</span></td>
+<td>{{ row.due_at.strftime('%d.%m.%Y %H:%M') if row.due_at else '—' }}{% if row.overdue %}<small class="late">Просрочено</small>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5" class="empty">Заявки не найдены.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

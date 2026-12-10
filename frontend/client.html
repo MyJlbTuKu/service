@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% from 'fields.html' import token, back with context %}
+{% block title %}Новый клиент{% endblock %}
+{% block content %}
+{{ back('new_request') }}<h1>Новый клиент</h1>
+<form class="panel stack form-panel" method="post">{{ token() }}
+<div class="grid">
+<label>ФИО<input name="name" required maxlength="150"></label>
+<label>Телефон<input name="phone" type="tel" required maxlength="25"></label>
+<label>Логин<input name="login" required maxlength="80" autocomplete="off"></label>
+<label>Пароль<input name="password" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></label>
+</div><div><button>Создать учётную запись</button></div>
+</form>
+{% endblock %}

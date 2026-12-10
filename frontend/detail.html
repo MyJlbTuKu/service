@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% from 'fields.html' import token, options, back with context %}
+{% block title %}Заявка № {{ row.request_number }}{% endblock %}
+{% block content %}
+{{ back() }}
+{% set active = row.state != 'ready' %}
+{% set role = g.user.role %}
+<div class="page-head"><div><h1>Заявка № {{ row.request_number }}</h1><span class="badge {{ row.state }}">{{ row.status }}</span>{% if row.overdue %} <span class="badge waiting_parts">Срок истёк</span>{% endif %}</div>
+{% if active and (role in ['operator','client'] or (role == 'master' and g.user.id == row.master_id)) %}<a class="button" href="{{ url_for('edit_request', request_id=row.id) }}">Редактировать</a>{% endif %}</div>
+<section class="panel">
+  <dl class="facts">
+    <div><dt>Техника</dt><dd>{{ row.equipment }} · {{ row.model }}</dd></div>
+    <div><dt>Клиент</dt><dd>{{ row.client }}{% if row.phone %}<small>{{ row.phone }}</small>{% endif %}</dd></div>
+    <div><dt>Основной мастер</dt><dd>{{ row.master or 'Не назначен' }}</dd></div>
+    <div><dt>Дополнительные мастера</dt><dd>{{ assistants|map(attribute='full_name')|join(', ') or 'Не назначены' }}</dd></div>
+    <div><dt>Тип неисправности</dt><dd>{{ row.fault }}</dd></div>
+    <div><dt>Приоритет</dt><dd>{{ priorities[row.priority] }}</dd></div>
+    <div><dt>Зарегистрирована</dt><dd>{{ row.created_at.strftime('%d.%m.%Y %H:%M') }}</dd></div>
+    <div><dt>Согласованный срок</dt><dd>{{ row.due_at.strftime('%d.%m.%Y %H:%M') if row.due_at else 'Не согласован' }}</dd></div>
+  </dl>
+  <h2>Описание</h2><p class="preserve">{{ row.description }}</p>
+  {% if row.work_report %}<h2>Отчёт о ремонте</h2><p class="preserve">{{ row.work_report }}</p>
+  <p class="muted">Готовность {{ row.completed_at.strftime('%d.%m.%Y %H:%M') }} · от регистрации {{ row.elapsed_minutes }} мин{% if row.repair_minutes is not none %} · от начала ремонта {{ row.repair_minutes }} мин{% endif %}</p>{% endif %}
+</section>
+<div class="columns">
+<section class="panel"><h2>Комментарии</h2>
+  {% for c in comments %}<article class="entry"><strong>{{ c.author }}</strong> <small>{{ c.created_at.strftime('%d.%m.%Y %H:%M') }}</small><p class="preserve">{{ c.body }}</p></article>
+  {% else %}<p class="muted">Комментариев пока нет.</p>{% endfor %}
+  {% if active and role == 'master' %}
+  <form class="stack" method="post" action="{{ url_for('add_comment', request_id=row.id) }}">{{ token() }}
+    <label>Комментарий<textarea name="body" rows="3" maxlength="2000" required></textarea></label>
+    <label class="check"><input type="checkbox" name="help" value="1"> Требуется помощь</label>
+    <div><button>Добавить комментарий</button></div>
+  </form>
+  {% endif %}
+</section>
+<section class="panel"><h2>Запчасти</h2>
+  {% for part in parts %}<p class="entry">{{ part.name }} <span class="muted">× {{ part.quantity }}</span></p>
+  {% else %}<p class="muted">Запчасти не добавлены.</p>{% endfor %}
+  {% if active and role == 'master' %}
+  <form class="stack" method="post" action="{{ url_for('add_part', request_id=row.id) }}">{{ token() }}
+    <label>Наименование<input name="name" required maxlength="150"></label>
+    <label>Количество<input type="number" name="quantity" required min="1" max="10000" value="1"></label>
+    <div><button>Добавить запчасть</button></div>
+  </form>
+  {% endif %}
+</section>
+</div>
+{% if role == 'manager' and active %}
+<div class="columns">
+  <section class="panel"><h2>Подключить мастера</h2>
+    {% if available %}<form class="stack" method="post" action="{{ url_for('assign_assistant', request_id=row.id) }}">{{ token() }}
+      <label>Дополнительный мастер<select name="master_id" required><option value="">Выберите мастера</option>{{ options(available) }}</select></label>
+      <div><button>Назначить</button></div>
+    </form>{% else %}<p class="muted">Свободных вариантов назначения нет.</p>{% endif %}
+  </section>
+  <section class="panel"><h2>Продлить срок</h2>
+    {% if row.due_at %}<form class="stack" method="post" action="{{ url_for('extend_deadline', request_id=row.id) }}">{{ token() }}
+      <label>Новый срок<input type="datetime-local" name="due_at" required></label>
+      <label>Дата согласования<input type="date" name="agreed_on" required></label>
+      <label>Подтверждение согласования<textarea name="agreement" rows="3" required maxlength="1000"></textarea></label>
+      <label class="check"><input type="checkbox" name="confirmed" value="1" required> Клиент подтвердил новый срок</label>
+      <div><button>Продлить срок</button></div>
+    </form>{% else %}<p class="muted">Первоначальный срок задаёт оператор.</p>{% endif %}
+  </section>
+</div>
+{% endif %}
+{% if history %}
+<section class="panel"><h2>История продлений</h2>
+{% for item in history %}<article class="entry"><strong>{{ item.old_due_at.strftime('%d.%m.%Y %H:%M') }} → {{ item.new_due_at.strftime('%d.%m.%Y %H:%M') }}</strong><p>{{ item.agreement_note }}</p><small>{{ item.manager }} · {{ item.changed_at.strftime('%d.%m.%Y %H:%M') }}</small></article>{% endfor %}
+</section>{% endif %}
+{% if not active %}<section class="panel feedback">
+  <img src="{{ url_for('static', filename='feedback_qr.png') }}" width="128" height="128" alt="QR-код опроса о качестве ремонта">
+  <div><h2>Оценка качества ремонта</h2><a href="{{ feedback_url }}">Открыть анкету</a></div>
+</section>{% endif %}
+{% endblock %}

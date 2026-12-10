@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% from 'fields.html' import token with context %}
+{% block title %}Вход{% endblock %}
+{% block main_class %}login{% endblock %}
+{% block content %}
+<section class="panel login-panel">
+  <h1>Вход в систему</h1>
+  <p class="muted">Учёт заявок на ремонт бытовой техники</p>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" class="stack">
+    {{ token() }}
+    <label>Логин<input name="login" value="{{ login_name|default('') }}" required maxlength="80" autocomplete="username"></label>
+    <label>Пароль<input name="password" type="password" required maxlength="128" autocomplete="current-password"></label>
+    <button>Войти</button>
+  </form>
+</section>
+{% endblock %}

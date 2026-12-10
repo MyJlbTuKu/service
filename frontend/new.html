@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% from 'fields.html' import token, options, back with context %}
+{% block title %}Новая заявка{% endblock %}
+{% block content %}
+{{ back() }}<h1>Новая заявка</h1>
+<form method="post" class="panel stack form-panel">
+  {{ token() }}
+  <div class="grid">
+    <label>Номер заявки<input name="number" maxlength="40" required></label>
+    <label>Техника и модель<select name="model_id" required><option value="">Выберите модель</option>{{ options(models) }}</select></label>
+    <label>Тип неисправности<select name="fault_type_id" required><option value="">Выберите тип</option>{{ options(faults) }}</select></label>
+    {% if g.user.role == 'operator' %}
+    <label>Клиент<select name="client_id" required><option value="">Выберите клиента</option>{{ options(clients) }}</select></label>
+    <label>Согласованный срок<input type="datetime-local" name="due_at"></label>
+    <p><a href="{{ url_for('new_client') }}">Зарегистрировать клиента</a></p>
+    {% endif %}
+  </div>
+  <label>Описание неисправности<textarea name="description" rows="5" required maxlength="4000"></textarea></label>
+  <div><button>Зарегистрировать заявку</button></div>
+</form>
+{% endblock %}

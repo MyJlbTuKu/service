@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}IT-Com{% endblock %} · IT-Com</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header><div class="shell masthead">
+  <a class="brand" href="{{ url_for('index') }}"><span class="mark" aria-hidden="true">IT</span> IT-Com <span class="division">Сервисный центр</span></a>
+  {% if g.user %}
+  <nav aria-label="Основное меню">
+    <a href="{{ url_for('requests_list') }}" {% if request.endpoint in ['requests_list','detail','edit_request','new_request'] %}aria-current="page"{% endif %}>Заявки</a>
+    <a href="{{ url_for('notifications') }}" {% if request.endpoint == 'notifications' %}aria-current="page"{% endif %}>Уведомления</a>
+    {% if g.user.role in ['operator','manager'] %}<a href="{{ url_for('reports') }}" {% if request.endpoint == 'reports' %}aria-current="page"{% endif %}>Отчёты</a>{% endif %}
+  </nav>
+  <div class="profile"><span>{{ g.user.full_name }} <small>{{ g.user.role_name }}</small></span>
+    <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="secondary">Выйти</button></form>
+  </div>
+  {% endif %}
+</div></header>
+<main class="shell {% block main_class %}{% endblock %}">
+  {% for message in get_flashed_messages() %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

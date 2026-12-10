@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% from 'fields.html' import token, options, back with context %}
+{% block title %}Редактирование заявки{% endblock %}
+{% block content %}
+{{ back('detail', row.id) }}<h1>Редактирование № {{ row.request_number }}</h1>
+<form method="post" class="panel stack form-panel">{{ token() }}
+  {% if g.user.role in ['client','operator'] %}<label>Описание неисправности<textarea name="description" rows="5" required maxlength="4000">{{ row.description }}</textarea></label>{% endif %}
+  {% if g.user.role == 'operator' %}
+  <div class="grid">
+    <label>Приоритет<select name="priority">{% for code, label in priorities.items() %}<option value="{{ code }}" {% if code == row.priority %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+    {% if row.state == 'new' %}<label>Основной мастер<select name="master_id"><option value="">Не назначен</option>{{ options(masters, row.master_id) }}</select></label>{% endif %}
+    {% if not row.due_at %}<label>Первоначальный срок<input type="datetime-local" name="due_at"></label>{% endif %}
+  </div>{% endif %}
+  {% if g.user.role in ['operator','master'] %}
+    <label>Этап ремонта<select name="state" required>
+    {% if g.user.role == 'operator' %}<option value="{{ row.state }}">{{ row.status }}</option>{% else %}<option value="">Выберите следующий этап</option>{% endif %}
+    {% for status in statuses %}<option value="{{ status.code }}">{{ status.name }}</option>{% endfor %}</select></label>
+    {% if g.user.role == 'master' and row.state == 'in_progress' %}<label>Отчёт о работах <small>Обязательно при переводе в «Готова к выдаче».</small><textarea name="work_report" rows="4" maxlength="4000"></textarea></label>{% endif %}
+  {% endif %}
+  <div><button>Сохранить</button></div>
+</form>
+{% endblock %}

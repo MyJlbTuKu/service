@@ -1,0 +1,7 @@
+{% macro token() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+{% macro options(items, selected=None) %}
+{% for item in items %}<option value="{{ item.id }}" {% if item.id == selected %}selected{% endif %}>{{ item.name if item.name is defined else item.full_name }}</option>{% endfor %}
+{% endmacro %}
+{% macro back(endpoint='requests_list', request_id=None) %}
+<a class="back" href="{{ url_for(endpoint, request_id=request_id) if request_id else url_for(endpoint) }}">← Назад</a>
+{% endmacro %}
