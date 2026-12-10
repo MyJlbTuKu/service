@@ -1,0 +1,117 @@
+digraph "Ремонт техники" {
+graph [rankdir=LR, bgcolor="white", splines=spline, nodesep=0.36, ranksep=0.95, pad=0.28, fontname="Arial", labelloc=t, fontsize=22, label="ER-диаграмма · модуль 3"];
+node [shape=plain, fontname="Arial"];
+edge [dir=both, arrowtail=tee, arrowhead=ocrow, arrowsize=0.62, color="#526a82", penwidth=1.1];
+roles [label=<<TABLE BORDER="1" COLOR="#304a63" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+<TR><TD BGCOLOR="#213852"><FONT COLOR="white"><B>roles</B></FONT></TD></TR>
+<TR><TD PORT="id" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">id&#160;&#160;&#160;&#160;&#160;&#160;INT PK</FONT></TD></TR>
+<TR><TD PORT="code" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">code&#160;&#160;&#160;&#160;VARCHAR(30) UQ</FONT></TD></TR>
+<TR><TD PORT="name" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">name&#160;&#160;&#160;&#160;VARCHAR(100) </FONT></TD></TR>
+</TABLE>>];
+users [label=<<TABLE BORDER="1" COLOR="#304a63" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+<TR><TD BGCOLOR="#213852"><FONT COLOR="white"><B>users</B></FONT></TD></TR>
+<TR><TD PORT="id" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">id&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;INT PK</FONT></TD></TR>
+<TR><TD PORT="role_id" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">role_id&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;INT FK</FONT></TD></TR>
+<TR><TD PORT="full_name" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">full_name&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;VARCHAR(150) </FONT></TD></TR>
+<TR><TD PORT="phone" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">phone ?&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;VARCHAR(25) </FONT></TD></TR>
+<TR><TD PORT="login" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">login&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;VARCHAR(80) UQ</FONT></TD></TR>
+<TR><TD PORT="password_hash" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">password_hash&#160;&#160;&#160;&#160;VARCHAR(255) </FONT></TD></TR>
+</TABLE>>];
+equipment_types [label=<<TABLE BORDER="1" COLOR="#304a63" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+<TR><TD BGCOLOR="#213852"><FONT COLOR="white"><B>equipment_types</B></FONT></TD></TR>
+<TR><TD PORT="id" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">id&#160;&#160;&#160;&#160;&#160;&#160;INT PK</FONT></TD></TR>
+<TR><TD PORT="name" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">name&#160;&#160;&#160;&#160;VARCHAR(100) UQ</FONT></TD></TR>
+</TABLE>>];
+equipment_models [label=<<TABLE BORDER="1" COLOR="#304a63" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+<TR><TD BGCOLOR="#213852"><FONT COLOR="white"><B>equipment_models</B></FONT></TD></TR>
+<TR><TD PORT="id" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">id&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;INT PK</FONT></TD></TR>
+<TR><TD PORT="type_id" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">type_id&#160;&#160;&#160;&#160;INT FK</FONT></TD></TR>
+<TR><TD PORT="name" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">name&#160;&#160;&#160;&#160;&#160;&#160;&#160;VARCHAR(150) </FONT></TD></TR>
+</TABLE>>];
+statuses [label=<<TABLE BORDER="1" COLOR="#304a63" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+<TR><TD BGCOLOR="#213852"><FONT COLOR="white"><B>statuses</B></FONT></TD></TR>
+<TR><TD PORT="id" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">id&#160;&#160;&#160;&#160;&#160;&#160;INT PK</FONT></TD></TR>
+<TR><TD PORT="code" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">code&#160;&#160;&#160;&#160;VARCHAR(30) UQ</FONT></TD></TR>
+<TR><TD PORT="name" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">name&#160;&#160;&#160;&#160;VARCHAR(100) </FONT></TD></TR>
+</TABLE>>];
+fault_types [label=<<TABLE BORDER="1" COLOR="#304a63" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+<TR><TD BGCOLOR="#213852"><FONT COLOR="white"><B>fault_types</B></FONT></TD></TR>
+<TR><TD PORT="id" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">id&#160;&#160;&#160;&#160;&#160;&#160;INT PK</FONT></TD></TR>
+<TR><TD PORT="name" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">name&#160;&#160;&#160;&#160;VARCHAR(100) UQ</FONT></TD></TR>
+</TABLE>>];
+requests [label=<<TABLE BORDER="1" COLOR="#304a63" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+<TR><TD BGCOLOR="#213852"><FONT COLOR="white"><B>requests</B></FONT></TD></TR>
+<TR><TD PORT="id" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">id&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;INT PK</FONT></TD></TR>
+<TR><TD PORT="request_number" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">request_number&#160;&#160;&#160;&#160;&#160;&#160;&#160;VARCHAR(40) UQ</FONT></TD></TR>
+<TR><TD PORT="created_at" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">created_at&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;DATETIME </FONT></TD></TR>
+<TR><TD PORT="model_id" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">model_id&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;INT FK</FONT></TD></TR>
+<TR><TD PORT="client_id" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">client_id&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;INT FK</FONT></TD></TR>
+<TR><TD PORT="master_id" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">master_id ?&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;INT FK</FONT></TD></TR>
+<TR><TD PORT="status_id" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">status_id&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;INT FK</FONT></TD></TR>
+<TR><TD PORT="fault_type_id" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">fault_type_id&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;INT FK</FONT></TD></TR>
+<TR><TD PORT="description" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">description&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;TEXT </FONT></TD></TR>
+<TR><TD PORT="priority" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">priority&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;ENUM </FONT></TD></TR>
+<TR><TD PORT="repair_started_at" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">repair_started_at ?&#160;&#160;DATETIME </FONT></TD></TR>
+<TR><TD PORT="completed_at" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">completed_at ?&#160;&#160;&#160;&#160;&#160;&#160;&#160;DATETIME </FONT></TD></TR>
+<TR><TD PORT="work_report" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">work_report ?&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;TEXT </FONT></TD></TR>
+<TR><TD PORT="due_at" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">due_at ?&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;DATETIME </FONT></TD></TR>
+</TABLE>>];
+comments [label=<<TABLE BORDER="1" COLOR="#304a63" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+<TR><TD BGCOLOR="#213852"><FONT COLOR="white"><B>comments</B></FONT></TD></TR>
+<TR><TD PORT="id" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">id&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;INT PK</FONT></TD></TR>
+<TR><TD PORT="request_id" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">request_id&#160;&#160;&#160;&#160;INT FK</FONT></TD></TR>
+<TR><TD PORT="author_id" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">author_id&#160;&#160;&#160;&#160;&#160;INT FK</FONT></TD></TR>
+<TR><TD PORT="body" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">body&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;TEXT </FONT></TD></TR>
+<TR><TD PORT="created_at" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">created_at&#160;&#160;&#160;&#160;DATETIME </FONT></TD></TR>
+</TABLE>>];
+request_parts [label=<<TABLE BORDER="1" COLOR="#304a63" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+<TR><TD BGCOLOR="#213852"><FONT COLOR="white"><B>request_parts</B></FONT></TD></TR>
+<TR><TD PORT="id" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">id&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;INT PK</FONT></TD></TR>
+<TR><TD PORT="request_id" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">request_id&#160;&#160;&#160;&#160;INT FK</FONT></TD></TR>
+<TR><TD PORT="name" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">name&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;VARCHAR(150) </FONT></TD></TR>
+<TR><TD PORT="quantity" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">quantity&#160;&#160;&#160;&#160;&#160;&#160;INT </FONT></TD></TR>
+<TR><TD PORT="ordered_at" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">ordered_at&#160;&#160;&#160;&#160;DATETIME </FONT></TD></TR>
+</TABLE>>];
+notifications [label=<<TABLE BORDER="1" COLOR="#304a63" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+<TR><TD BGCOLOR="#213852"><FONT COLOR="white"><B>notifications</B></FONT></TD></TR>
+<TR><TD PORT="id" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">id&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;INT PK</FONT></TD></TR>
+<TR><TD PORT="request_id" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">request_id&#160;&#160;&#160;&#160;&#160;&#160;INT FK</FONT></TD></TR>
+<TR><TD PORT="recipient_id" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">recipient_id&#160;&#160;&#160;&#160;INT FK</FONT></TD></TR>
+<TR><TD PORT="message" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">message&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;VARCHAR(255) </FONT></TD></TR>
+<TR><TD PORT="created_at" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">created_at&#160;&#160;&#160;&#160;&#160;&#160;DATETIME </FONT></TD></TR>
+<TR><TD PORT="is_read" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">is_read&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;BOOLEAN </FONT></TD></TR>
+</TABLE>>];
+request_assistants [label=<<TABLE BORDER="1" COLOR="#304a63" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+<TR><TD BGCOLOR="#213852"><FONT COLOR="white"><B>request_assistants</B></FONT></TD></TR>
+<TR><TD PORT="request_id" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">request_id&#160;&#160;&#160;&#160;&#160;INT PK / FK</FONT></TD></TR>
+<TR><TD PORT="master_id" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">master_id&#160;&#160;&#160;&#160;&#160;&#160;INT PK / FK</FONT></TD></TR>
+<TR><TD PORT="assigned_by" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">assigned_by&#160;&#160;&#160;&#160;INT FK</FONT></TD></TR>
+</TABLE>>];
+deadline_changes [label=<<TABLE BORDER="1" COLOR="#304a63" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+<TR><TD BGCOLOR="#213852"><FONT COLOR="white"><B>deadline_changes</B></FONT></TD></TR>
+<TR><TD PORT="id" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">id&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;INT PK</FONT></TD></TR>
+<TR><TD PORT="request_id" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">request_id&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;INT FK</FONT></TD></TR>
+<TR><TD PORT="manager_id" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">manager_id&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;INT FK</FONT></TD></TR>
+<TR><TD PORT="old_due_at" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">old_due_at&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;DATETIME </FONT></TD></TR>
+<TR><TD PORT="new_due_at" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">new_due_at&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;DATETIME </FONT></TD></TR>
+<TR><TD PORT="agreement_note" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">agreement_note&#160;&#160;&#160;&#160;TEXT </FONT></TD></TR>
+<TR><TD PORT="changed_at" ALIGN="LEFT" BGCOLOR="#eaf1f8"><FONT FACE="Consolas">changed_at&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;DATETIME </FONT></TD></TR>
+</TABLE>>];
+roles:id:e -> users:role_id:w [arrowtail=tee];
+equipment_types:id:e -> equipment_models:type_id:w [arrowtail=tee];
+equipment_models:id:e -> requests:model_id:w [arrowtail=tee];
+users:id:e -> requests:client_id:w [arrowtail=tee];
+users:id:e -> requests:master_id:w [arrowtail=otee];
+statuses:id:e -> requests:status_id:w [arrowtail=tee];
+fault_types:id:e -> requests:fault_type_id:w [arrowtail=tee];
+requests:id:e -> comments:request_id:w [arrowtail=tee];
+users:id:e -> comments:author_id:w [arrowtail=tee];
+requests:id:e -> request_parts:request_id:w [arrowtail=tee];
+requests:id:e -> notifications:request_id:w [arrowtail=tee];
+users:id:e -> notifications:recipient_id:w [arrowtail=tee];
+requests:id:e -> request_assistants:request_id:w [arrowtail=tee];
+users:id:e -> request_assistants:master_id:w [arrowtail=tee];
+users:id:e -> request_assistants:assigned_by:w [arrowtail=tee];
+requests:id:e -> deadline_changes:request_id:w [arrowtail=tee];
+users:id:e -> deadline_changes:manager_id:w [arrowtail=tee];
+}
